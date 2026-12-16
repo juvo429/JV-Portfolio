@@ -103,7 +103,7 @@ window.PORTFOLIO_DATA = {
           heading: "Building a Solution Through a Lightweight Game",
           paragraphs: [
             "Since the topic can be a lot to unpack, I wanted to create a game that would be fun and easy to play, so that the deep conversations can be left to shine.",
-            "I started off with a full design sketch as well as a color scheme and inputted 62 questions ranging from simple to in-depth questions for people either in or looking for a relationship."
+            "I started off with a full design sketch as well as a color scheme and inputted 62 questions ranging from simple to in-depth prompts for people either in or looking for a relationship."
           ],
           subheading: "Intentional Design Choices",
           bullets: [
@@ -310,8 +310,7 @@ window.PORTFOLIO_DATA = {
   resume: {
     name: "Julie Vo",
     contact: [
-      { label: "vojulie429@gmail.com", href: "mailto:vojulie429@gmail.com" },
-      { label: "+1 (206) 383-6993", href: "tel:+12063836993" },
+      { label: "vojulie429@gmail.com", href: null },
       { label: "Seattle, WA 98146", href: null },
       { label: "linkedin.com/in/juvo", href: "https://www.linkedin.com/in/juvo" }
     ],
