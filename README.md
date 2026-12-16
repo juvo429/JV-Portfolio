@@ -1,14 +1,14 @@
 # Julie Vo — HCDE Portfolio
 
-Personal portfolio website for **Julie Vo** (B.S. Human Centered Design & Engineering, University of Washington).
+Personal portfolio website for **Julie Vo** (Human Centered Design & Engineering Student, University of Washington).
 
 ## Structure
 
 - `index.html` — Semantic 3-tab shell (**About Me**, **Projects**, **Resume**)
 - `css/styles.css` — Styling built around the Cosmic Blue & Cream color palette (`#081F5C`, `#334EAC`, `#7096D1`, `#BAD6EB`, `#D0E3FF`, `#F7F2EB`, `#FFF9F0`)
 - `js/data.js` — Project case studies, media metadata, and resume content
-- `js/app.js` — Tab switching, URL hash routing, project filters, case study detail view, and image lightbox
-- `assets/` — Local project images, videos, and downloadable PDF resume
+- `js/app.js` — Tab switching, URL hash routing, case study detail view, and image lightbox
+- `assets/` — Local project images, GIF walkthroughs, and downloadable PDF resume
 - `vercel.json` — Clean static deployment config for Vercel
 
 ## Local Preview in VS Code

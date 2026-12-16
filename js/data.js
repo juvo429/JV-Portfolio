@@ -2,58 +2,48 @@ window.PORTFOLIO_DATA = {
   projects: [
     {
       id: "meal-budget",
-      title: "Meal Budget",
+      title: "Meal Budget Planner",
       subtitle:
-        "A budget-first meal discovery and calendar planning web app designed to help users eat well within a clear spending limit.",
-      category: "digital",
-      categoryLabel: "Digital Product · UI/UX Design",
-      timeline: "2026",
-      role: "Product & UI Designer",
-      tools: "Web App UI, Search & Filter Flows, Calendar Planning",
-      deliverable: "Interactive Web Application",
+        "Meal Planning made easy. A meal planner that works with your budget first and gives you all the recipe info, ingredient prices, and possible meals that you need. Features a Meal Plan Calendar with the planned meals for the week/month with the estimated costs.",
+      liveUrl: "https://hcde310-project-mealplannerapp.vercel.app/",
       coverImage: "assets/images/meal-budget/HomepageMB.png",
-      coverAlt: "Meal Budget homepage showing budget input, chicken search bar, and today's meal plan",
+      coverAlt: "Meal Budget Planner homepage showing budget input, chicken search bar, and today's meal plan",
       coverPosition: "center top",
       summary:
-        "Helps cost-conscious home cooks search recipes by ingredient and target budget, save favorites, and track weekly and monthly meal totals on an interactive calendar.",
-      tags: ["UI/UX Design", "Budget Filtering", "Calendar Planning", "Web App"],
-      highlights: [
-        {
-          label: "Budget-First Search",
-          detail: "Users enter a target budget (e.g., $20) alongside an ingredient query before browsing results."
-        },
-        {
-          label: "Transparent Cost Badges",
-          detail: "Every recipe card highlights its estimated cost upfront alongside meal type and cuisine tags."
-        },
-        {
-          label: "Week & Month Totals",
-          detail: "Calendar views automatically sum daily, weekly ($36.83), and monthly ($109.53) meal plan costs."
-        },
-        {
-          label: "Saved Recipes Drawer",
-          detail: "Quick-access saved recipes sidebar pairs directly with the planner for fast scheduling."
-        }
-      ],
+        "Meal Planning made easy. A meal planner that works with your budget first and gives you all the recipe info, ingredient prices, and possible meals that you need. Features a Meal Plan Calendar with the planned meals for the week/month with the estimated costs.",
+      tags: ["Recipe Finder", "Budget Filtering", "Meal Planning", "Meal Plan Calendar", "Web App"],
       sections: [
         {
           heading: "The Problem",
           paragraphs: [
-            "Most recipe platforms organize meals around ingredients or dietary trends while hiding what a dish actually costs until after you have built a grocery list. For students and budget-conscious cooks, figuring out how individual recipes add up across a whole week takes constant mental math."
+            "Many people who are tight on money often find themselves spending way too much on food costs. People such as college students are one of the key audiences this app is geared towards. Many students find themselves in the predicament of not knowing what to eat as it may cost more than they can afford, and in a lot of cases they don't have the time to do extensive research and planning."
           ]
         },
         {
-          heading: "Design Approach & User Flow",
+          heading: "Understanding the Audience and Their Problem",
           paragraphs: [
-            "Meal Budget places spending clarity at the start of the discovery flow. From the home screen ('Good meals. Gentle on your budget.'), users set a target dollar limit alongside their search query and immediately see Today's Meal Plan below.",
-            "In search results, each recipe card surfaces a clear cost pill (such as $9.53, $9.31, or $4.64), cuisine metadata, and a one-tap bookmark icon, paired with dropdown filters for meal type and cuisine."
+            "Using my own experience, as well as the experience of my fellow group members, we decided that our web app should be a combination of everything a person would need when planning meals on a budget. We figured that our web app should include step-by-step recipe information, an ingredient list and prices, a built-in meal plan calendar, as well as budget-first filtering of meals."
           ]
         },
         {
-          heading: "Planning & Cost Tracking",
+          heading: "Developing a Solution",
           paragraphs: [
-            "Saved recipes live both in a dedicated library view (with search, meal type, cuisine, and date-saved sorting) and inside a persistent sidebar next to the meal calendar.",
-            "Switching between Week and Month views updates totals automatically — showing daily spend beneath each weekday header and rolling weekly subtotals in the monthly overview so users can balance their budget over time."
+            "In order to get all of the pieces of information into one place, we fetched information from free database APIs such as TheMealDB and BLS. We made drafts and sketches of what our web app would look like, making sure to draw the homepage, meal information page, calendar page, and other key screens.",
+            "To bring these physical sketches to life, we partnered with AI to create a digitized version of these sketches as well as to generate the HTML files to use. AI proved very helpful in making small changes in the code in order to support different features and adjustments to the design of the web app."
+          ]
+        },
+        {
+          heading: "Summary and Conclusion",
+          paragraphs: [
+            "We were able to create an in-depth and extensive web app that had many different features:"
+          ],
+          bullets: [
+            "Budget-first searching: Users can input their budget for a meal as well as a keyword in order to find meals associated with that keyword within their budget.",
+            "Meal information: Each meal has each of its ingredients priced (with sources) as well as step-by-step recipe details.",
+            "Saved recipes / meal plan calendar: Users can save meals and recipes and access all of them in the Saved Recipes tab. In the \"My meal plan\" tab, users can either directly add meals onto certain days or drag and drop them from the Saved Recipes tab. The meal plan calendar supports a week and month view with total prices displayed, and both have options to filter saved meals by meal types, cuisine, and date saved."
+          ],
+          closingParagraphs: [
+            "Through this project I learned a lot about building web applications as well as working with AI to support my design and ideas. This was my first ever time building something like this, and I'm looking forward to building more."
           ]
         }
       ],
@@ -72,6 +62,12 @@ window.PORTFOLIO_DATA = {
         },
         {
           type: "image",
+          src: "assets/images/meal-budget/SavedMB.png",
+          title: "Saved Recipes Library",
+          caption: "Filterable collection of bookmarked recipes sorted by meal type, cuisine, and date saved."
+        },
+        {
+          type: "image",
           src: "assets/images/meal-budget/MealPlanWkMB.png",
           title: "Weekly Meal Plan View",
           caption: "7-day planner showing daily meal totals ($36.83 weekly total) alongside the Saved Recipes sidebar."
@@ -81,12 +77,6 @@ window.PORTFOLIO_DATA = {
           src: "assets/images/meal-budget/MealPlanMnMB.png",
           title: "Monthly Calendar & Weekly Subtotals",
           caption: "Full-month calendar tracking scheduled meals and a dedicated Week total column ($109.53 monthly total)."
-        },
-        {
-          type: "image",
-          src: "assets/images/meal-budget/SavedMB.png",
-          title: "Saved Recipes Library",
-          caption: "Filterable collection of bookmarked recipes sorted by meal type, cuisine, and date saved."
         }
       ]
     },
@@ -94,56 +84,41 @@ window.PORTFOLIO_DATA = {
       id: "lovemeter",
       title: "LoveMeter",
       subtitle:
-        "A real-time two-player compatibility game where partners answer Yes/No prompts in sync to move closer across a 15-heart meter.",
-      category: "digital",
-      categoryLabel: "Digital Product · Interactive Web App",
-      timeline: "2026",
-      role: "Creator & Front-End Builder",
-      tools: "HTML, CSS, JavaScript, Firebase Realtime DB, Vercel",
-      deliverable: "Live Web App",
-      liveUrl: "https://lovemeter-opal.vercel.app",
+        "A 2 person multiplayer web game made for couples or people who want to learn more about each other. Create a room, share the join link or 4 character code, answer relationship questions, discuss answers, and see what you agree vs. disagree on.",
+      liveUrl: "https://lovemeter-opal.vercel.app/",
       coverImage: "assets/images/lovemeter/HomepageLM.png",
       coverAlt: "LoveMeter homepage featuring room creation, join code input, and hand-drawn heart mascot",
       coverPosition: "center center",
       summary:
-        "A lightweight multiplayer web game built for two separate phones: create a room, share a 5-character join link, answer relationship prompts together, and compare agreed vs. disagreed answers.",
-      tags: ["HTML / CSS / JS", "Firebase Realtime DB", "Multiplayer UX", "Vercel"],
-      highlights: [
-        {
-          label: "Zero-Friction Lobby",
-          detail: "Players enter a name to generate a shareable 5-character room code and join URL — no login required."
-        },
-        {
-          label: "15-Heart Progress Meter",
-          detail: "Visualizes both players starting at opposite ends and stepping one heart closer on every matched answer."
-        },
-        {
-          label: "Synced Reveal States",
-          detail: "Both players lock in 'Ready' before revealing whether they matched or differed on each question."
-        },
-        {
-          label: "Recap & Scoreboard",
-          detail: "Lists Agreed and Disagreed responses at the end and lets couples confirm adding their score to a shared scoreboard."
-        }
-      ],
+        "A 2 person multiplayer web game made for couples or people who want to learn more about each other. Create a room, share the join link or 4 character code, answer relationship questions, discuss answers, and see what you agree vs. disagree on.",
+      tags: ["Compatibility Testing", "2 Person Multiplayer", "For Couples", "Web App"],
       sections: [
         {
-          heading: "The Concept",
+          heading: "The Problem",
           paragraphs: [
-            "LoveMeter turns relationship conversation prompts into a playful, real-time two-player experience. Instead of reading questions off a static list, two people connect from their own devices and discover how quickly they can meet in the center of a 15-heart track."
+            "Sometimes, couples never really have the opportunity to discuss certain serious topics to see if they view things the same way. Things such as their views on how a relationship should be, core values, or even how they interact with opposite-sex friends or ex-partners can sometimes make or break a relationship in some cases."
           ]
         },
         {
-          heading: "Multiplayer Flow & Feedback",
+          heading: "Building a Solution Through a Lightweight Game",
           paragraphs: [
-            "One player creates a room and shares either a short code (such as WRH8) or direct join link. Once Player 2 enters the waiting room, the game transitions automatically into a brief rules walkthrough: Answer, Match, Meet.",
-            "On each round, players privately choose Yes or No and tap Ready. When both answers match, a checkmark celebration confirms the match and advances both heart tokens inward; when answers differ, the screen neutrally displays each person's choice (e.g., X: Yes, Y: No) to spark conversation without penalty."
+            "Since the topic can be a lot to unpack, I wanted to create a game that would be fun and easy to play, so that the deep conversations can be left to shine.",
+            "I started off with a full design sketch as well as a color scheme and inputted 62 questions ranging from simple to in-depth questions for people either in or looking for a relationship."
+          ],
+          subheading: "Intentional Design Choices",
+          bullets: [
+            "To avoid redundancy, I implemented a categorization system that sorts questions into similar categories and reduces the likelihood of similar questions being included in the same game.",
+            "If you agree on everything, it is pretty easy and you're able to finish the game in 7 questions and complete all stages. However, when you disagree on something you stay on that stage and won't be able to progress until you find a question you agree on. This makes it so couples who disagree on things are able to find out more topics they may differ on.",
+            "You are given the results live rather than having them tallied up at the end. This is so couples can discuss individual questions that they agree or disagree on right away.",
+            "At the end page, there is a full list showing the questions that were agreed and disagreed upon so couples can review if needed, in case they want to go back and reflect on everything.",
+            "Through user testing, I implemented back and undo buttons as well as two different join methods: a direct link you can copy, or a 4-character code that can be shared."
           ]
         },
         {
-          heading: "Technical Architecture & Recap",
+          heading: "Summary and Conclusion",
           paragraphs: [
-            "Built with vanilla HTML, CSS, and JavaScript backed by Firebase Realtime Database and deployed on Vercel. At the end of a session, players see the total questions taken to meet, review side-by-side Agreed and Disagreed lists, and can jointly confirm saving their run to the live Scoreboard."
+            "I was able to create a simple yet in-depth game that included easy joins, an animated walkthrough page about the game, individual question pages that waited until both parties confirmed their answers to move on, as well as a cumulative ending page that summarized the results from the game and featured a scoreboard that could be added to.",
+            "It was really fun making this game because it was something I could use myself as well as share with friends for them to use. My partner and I personally love any opportunity to talk in depth about things we agree and disagree on, and we ended up going through all 62 questions to discuss for fun."
           ]
         }
       ],
@@ -152,43 +127,43 @@ window.PORTFOLIO_DATA = {
           type: "image",
           src: "assets/images/lovemeter/HomepageLM.png",
           title: "Home & Room Creation",
-          caption: "Landing screen with player name input, Create Room CTA, join-code field, and custom mascot."
+          caption: "Main homepage where you can enter your name and either create a room or join one."
         },
         {
           type: "image",
           src: "assets/images/lovemeter/WaitingRoomLM.png",
           title: "Waiting Room & Shareable Invite",
-          caption: "Displays the generated room code (WRH8), one-tap copyable Vercel join link, and live player status."
+          caption: "Displays a randomly generated 4-character room code as well as a copyable join link. On the right is the live player status."
+        },
+        {
+          type: "image",
+          src: "assets/images/lovemeter/InfoLM.gif",
+          title: "Animated Walkthrough",
+          caption: "A walkthrough on the premise of the game and explaining how it works."
         },
         {
           type: "image",
           src: "assets/images/lovemeter/QuestionLM.png",
-          title: "Question Prompt & Heart Track",
-          caption: "Active round showing the 15-heart meter at top, Yes/No selection cards, and Ready state."
+          title: "Question Prompt & Heart Tracker",
+          caption: "15 hearts displayed at the top with each player on either end; the goal is to reach the center. A Yes/No question is displayed and you can click Ready to confirm your choice."
         },
         {
           type: "image",
           src: "assets/images/lovemeter/AnsweringYesLM.png",
-          title: "Matched Answer State",
-          caption: "Confirmation view when both players choose the same answer and move one heart closer."
+          title: "Matched Answer",
+          caption: "Displays the matched answer and has each player's heart move one stage closer towards the center. Waits until both players click Next to continue."
         },
         {
           type: "image",
           src: "assets/images/lovemeter/AnsweringNoLM.png",
-          title: "Differing Answer State",
-          caption: "Clear side-by-side comparison showing how each player answered before advancing to the next prompt."
+          title: "Differing Answer",
+          caption: "Side-by-side comparison showing how each player answered. Each player's hearts stay in the same place (taken after completing a question X and Y had agreed on). Waits until both players click Next to continue."
         },
         {
-          type: "video",
-          src: "assets/videos/InfoLM.mp4",
-          title: "Animated Onboarding Walkthrough (Video)",
-          caption: "Screen recording demonstrating the Start at opposite ends -> Answer -> Match -> Meet animation."
-        },
-        {
-          type: "video",
-          src: "assets/videos/EndPageLM.mp4",
-          title: "Results Summary & Scoreboard (Video)",
-          caption: "End-of-game walkthrough showing Agreed/Disagreed breakdowns and joint Scoreboard confirmation."
+          type: "image",
+          src: "assets/images/lovemeter/EndPageLM.gif",
+          title: "Results and Summary & Scoreboard",
+          caption: "Displays the total amount of questions to reach the center as well as the questions agreed and disagreed upon. Shows the current scoreboard and has the option to add your own score to the scoreboard."
         }
       ]
     },
@@ -196,37 +171,13 @@ window.PORTFOLIO_DATA = {
       id: "clothing-design",
       title: "Personal Clothing Design & Upcycling",
       subtitle:
-        "Custom anime- and game-inspired streetwear crafted for friends and family using digital drafting, reverse appliqué, embroidery, and multi-tone bleach painting.",
-      category: "physical",
-      categoryLabel: "Physical Craft · Apparel Design",
-      timeline: "April 2025 – Present",
-      role: "Apparel Designer & Maker",
-      tools: "Ibis Paint X, Reverse Appliqué, Embroidery, Bleach Painting, Vinyl",
-      deliverable: "Custom Upcycled Garments",
+        "Translating anime and game interests into subtle, wearable streetwear and clothing through the usage of many design and physical crafting techniques.",
       coverImage: "assets/images/clothing/fma-hoodie-back.jpg",
-      coverAlt: "Finished black hoodie featuring red reverse-appliqué Ouroboros back design",
+      coverAlt: "Finished black hoodie featuring red reverse-appliqué Homunculus symbol across the back",
       coverPosition: "center 62%",
       summary:
-        "Translating niche anime and game interests into subtle, wearable streetwear through user conversations, digital mockups, reverse appliqué sewing, and precision bleach-to-water color mapping.",
-      tags: ["Wearable Craft", "User Interviews", "Ibis Paint X", "Reverse Appliqué", "Bleach Painting"],
-      highlights: [
-        {
-          label: "Human-Centered Briefs",
-          detail: "Consulted friends and family on their niche interests and personal streetwear tastes before sketching."
-        },
-        {
-          label: "Digital-to-Physical Workflow",
-          detail: "Drafted garment mockups and tonal shade maps in Ibis Paint X prior to cutting or painting fabric."
-        },
-        {
-          label: "Reverse Appliqué & Stitching",
-          detail: "Sewed contrast red fabric behind a washed black hoodie and cut out the Ouroboros silhouette by hand."
-        },
-        {
-          label: "Multi-Ratio Bleach Mapping",
-          detail: "Created a numbered shade map (ratios 2–5) to paint layered metallic highlights on the Sandevistan tee."
-        }
-      ],
+        "Translating anime and game interests into subtle, wearable streetwear and clothing through the usage of many design and physical crafting techniques.",
+      tags: ["Wearable Craft", "Ibis Paint X Design Mapping", "Reverse Applique Sewing", "Bleach Painting"],
       sections: [
         {
           heading: "The Problem",
@@ -239,13 +190,13 @@ window.PORTFOLIO_DATA = {
           heading: "Understanding the Audience & Digital Drafting",
           paragraphs: [
             "Every piece started with a conversation. I asked friends about the specific shows or games they wanted represented, what silhouettes they wore most, and how subtle or bold they wanted the graphics to feel.",
-            "Using Ibis Paint X, I imported reference imagery, reworked proportions and color palettes, and tested placement directly over garment templates. For shaded bleach pieces, I mapped numbered dilution zones (levels 2 through 5) to plan tonal depth before touching fabric."
+            "Using Ibis Paint X, I imported reference imagery, reworked proportions and color palettes, and tested placement directly over garment templates. For shaded bleach pieces, I mapped numbered dilution zones to plan tonal depth before touching fabric."
           ]
         },
         {
-          heading: "Translating Digital Designs to Physical Garments",
+          heading: "Translating Digital to Physical",
           paragraphs: [
-            "Working on plain washed-black hoodies and t-shirts as a versatile streetwear base, I matched each design to the fabrication technique that suited it best: vinyl printing for crisp high-detail graphics, reverse appliqué and embroidery (sewing contrast fabric beneath the garment and cutting/stitching the outer layer) for bold tactile motifs like the Fullmetal Alchemist Ouroboros hoodie, and hand-painted bleach ratios for the Cyberpunk Sandevistan spine tee."
+            "Working on plain washed-black hoodies and t-shirts as a versatile streetwear base, I matched each design to the fabrication technique that suited it best: vinyl printing for crisp high-detail graphics, reverse appliqué and embroidery (sewing contrast fabric beneath the garment and cutting/stitching the outer layer) for bold tactile motifs like the Fullmetal Alchemist hoodie, and hand-painted bleach ratios for the Cyberpunk Sandevistan spine tee."
           ]
         },
         {
@@ -258,39 +209,39 @@ window.PORTFOLIO_DATA = {
       media: [
         {
           type: "image",
-          src: "assets/images/clothing/fma-hoodie-back.jpg",
-          title: "Fullmetal Alchemist Hoodie — Finished Back",
-          caption: "Completed washed-black hoodie featuring the red reverse-appliqué Ouroboros motif across the back."
+          src: "assets/images/clothing/fma-hoodie-mockup.png",
+          title: "Fullmetal Alchemist Hoodie Digital Mockup",
+          caption: "Ibis Paint X digital design mockup featuring a chest symbol (scrapped) and back Homunculus symbol."
         },
         {
           type: "image",
           src: "assets/images/clothing/fma-applique-closeup.jpg",
-          title: "Reverse Appliqué & Embroidery Detail",
-          caption: "Close-up of the hand-cut outer hoodie layer, contrast red backing fabric, and stitched border outline."
+          title: "Reverse Applique & Embroidery Detail Progress",
+          caption: "Close up of the hand-cut outer hoodie layer with red fabric underneath featuring a hand embroidered border outline."
         },
         {
           type: "image",
-          src: "assets/images/clothing/fma-hoodie-mockup.png",
-          title: "Digital Mockup (Front & Back)",
-          caption: "Ibis Paint X layout planning chest emblem scale and back Ouroboros placement before cutting."
-        },
-        {
-          type: "image",
-          src: "assets/images/clothing/sandevistan-bleach-result.jpg",
-          title: "Cyberpunk Sandevistan Tee — Bleach Result",
-          caption: "Finished hand-painted bleach design on a washed-black t-shirt showing multi-tone shading."
-        },
-        {
-          type: "image",
-          src: "assets/images/clothing/sandevistan-color-map.png",
-          title: "Bleach-to-Water Ratio Color Map",
-          caption: "Numbered shade key (2–5) used to control bleach dilution and achieve dimensional contrast."
+          src: "assets/images/clothing/fma-hoodie-back.jpg",
+          title: "Fullmetal Alchemist Hoodie Completed Design",
+          caption: "Complete washed black hoodie featuring the Homunculus symbol across the back."
         },
         {
           type: "image",
           src: "assets/images/clothing/sandevistan-mockup.png",
-          title: "Sandevistan Linework Mockup",
-          caption: "Digital line composition mapping spine geometry onto the back of an oversized black tee."
+          title: "Cyberpunk Edgerunners Sandevistan Mockup",
+          caption: "Ibis Paint X digital mockup of Sandevistan design across the back of a washed black tee."
+        },
+        {
+          type: "image",
+          src: "assets/images/clothing/sandevistan-color-map.png",
+          title: "Sandevistan Color Map",
+          caption: "Numbered shade keys used to reference different bleach dilution levels in order to create a dimensional contrast."
+        },
+        {
+          type: "image",
+          src: "assets/images/clothing/sandevistan-bleach-result.jpg",
+          title: "Cyberpunk Edgerunners Sandevistan Tee Result",
+          caption: "Finished hand-painted bleach design on a washed black tee showcasing dimensional illusions through different shading."
         }
       ]
     },
@@ -299,36 +250,12 @@ window.PORTFOLIO_DATA = {
       title: "Colman Park Trail & Habitat Restoration",
       subtitle:
         "Leading a 3-week Student Conservation Association urban green crew restoration to rebuild deteriorating check steps, stabilize slopes, and clear invasive species.",
-      category: "field",
-      categoryLabel: "Field & Civic · Environmental Restoration",
-      timeline: "June 2024 – August 2024",
-      role: "Urban Green Crew Intern & Project Lead",
-      tools: "Seattle Parks & Rec Collaboration, Structural Trail Repair, Field Logistics",
-      deliverable: "Restored Public Trail System",
       coverImage: "assets/images/colman-park/StepConstruction.webp",
       coverAlt: "Urban green crew reinforcing red cedar trail check steps with rebar at Colman Park",
       coverPosition: "center 35%",
       summary:
         "Surveyed eroding public trails in Seattle's Colman Park, diagnosed structural and drainage failures, and led crew construction of 19 box steps, 1 check step, a 36 ft retaining log, and 12.5k sq ft of invasive removal.",
       tags: ["Project Leadership", "Field Engineering", "Seattle Parks & Rec", "Sustainability"],
-      highlights: [
-        {
-          label: "19 Box Steps + 1 Check Step",
-          detail: "Rebuilt with rot-resistant red cedar planks, 2 rebar anchors per plank, and gravel drainage fill."
-        },
-        {
-          label: "36 ft Retaining Log",
-          detail: "Stabilized eroded downhill trail edges while preserving controlled runoff angles."
-        },
-        {
-          label: "12.5k sq ft Invasive Clearing",
-          detail: "Uprooted Himalayan blackberry, holly, clematis, and English ivy across 1,300 ft of trail."
-        },
-        {
-          label: "3-Week Delivery",
-          detail: "Completed the full Colman Park restoration on schedule alongside sister work at Wetmore, Beacon, and Snoqualmie."
-        }
-      ],
       sections: [
         {
           heading: "The Problem",

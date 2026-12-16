@@ -6,7 +6,6 @@
 
   const state = {
     activeTab: "about",
-    activeFilter: "all",
     activeProjectId: null,
     lightboxItems: [],
     lightboxIndex: 0
@@ -23,9 +22,7 @@
   const projectsGalleryView = document.getElementById("projects-gallery-view");
   const projectDetailView = document.getElementById("project-detail-view");
   const projectsGrid = document.getElementById("projects-grid");
-  const filterChips = Array.from(document.querySelectorAll(".filter-chip"));
   const resumeSheet = document.getElementById("resume-sheet");
-  const printResumeBtn = document.getElementById("print-resume-btn");
 
   const lightbox = document.getElementById("lightbox");
   const lightboxImg = document.getElementById("lightbox-img");
@@ -57,7 +54,7 @@
           type="button"
           class="mini-project-card"
           data-open-project="${escapeHtml(project.id)}"
-          aria-label="Open case study: ${escapeHtml(project.title)}"
+          aria-label="Open project: ${escapeHtml(project.title)}"
         >
           <div class="mini-project-thumb">
             <img
@@ -68,7 +65,6 @@
             />
           </div>
           <div class="mini-project-body">
-            <span class="mini-project-tag">${escapeHtml(project.categoryLabel.split("·")[0].trim())}</span>
             <h3 class="mini-project-title">${escapeHtml(project.title)}</h3>
           </div>
         </button>
@@ -81,12 +77,7 @@
      Rendering: Projects Gallery Grid
      ------------------------------------------------------------------------ */
   function renderProjectsGrid() {
-    const filtered =
-      state.activeFilter === "all"
-        ? data.projects
-        : data.projects.filter((p) => p.category === state.activeFilter);
-
-    projectsGrid.innerHTML = filtered
+    projectsGrid.innerHTML = data.projects
       .map(
         (project) => `
         <article class="project-card">
@@ -94,7 +85,7 @@
             type="button"
             class="project-cover-btn"
             data-open-project="${escapeHtml(project.id)}"
-            aria-label="View ${escapeHtml(project.title)} case study"
+            aria-label="Open ${escapeHtml(project.title)}"
           >
             <img
               src="${escapeHtml(project.coverImage)}"
@@ -102,17 +93,9 @@
               style="object-position: ${escapeHtml(project.coverPosition || "center center")}"
               loading="lazy"
             />
-            <span class="cover-overlay">
-              <span class="cover-badge">Read Case Study →</span>
-            </span>
           </button>
 
           <div class="project-card-body">
-            <div class="project-meta-row">
-              <span class="project-category">${escapeHtml(project.categoryLabel)}</span>
-              <span class="project-timeline">${escapeHtml(project.timeline)}</span>
-            </div>
-
             <button
               type="button"
               class="project-title-btn"
@@ -134,7 +117,7 @@
               class="project-footer-cta"
               data-open-project="${escapeHtml(project.id)}"
             >
-              Explore Case Study <span aria-hidden="true">→</span>
+              Learn More <span aria-hidden="true">→</span>
             </button>
           </div>
         </article>
@@ -158,82 +141,76 @@
       imageMedia.findIndex((item) => item.src === project.coverImage)
     );
 
-    const deliverableHtml = project.liveUrl
-      ? `<a href="${escapeHtml(project.liveUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(
-          project.deliverable
-        )} ↗</a>`
-      : `<p>${escapeHtml(project.deliverable)}</p>`;
-
-    projectDetailView.innerHTML = `
-      <div class="case-study-topbar">
-        <button type="button" class="back-btn" id="back-to-projects-btn">
-          <span aria-hidden="true">←</span> Back to Projects
-        </button>
-        <span class="project-category">${escapeHtml(project.categoryLabel)}</span>
-      </div>
-
-      <header class="case-study-header">
-        <h1 class="case-study-title">${escapeHtml(project.title)}</h1>
-        <p class="case-study-subtitle">${escapeHtml(project.subtitle)}</p>
-
-        <div class="case-meta-grid">
-          <div class="case-meta-item">
-            <h3>Role</h3>
-            <p>${escapeHtml(project.role)}</p>
-          </div>
-          <div class="case-meta-item">
-            <h3>Timeline</h3>
-            <p>${escapeHtml(project.timeline)}</p>
-          </div>
-          <div class="case-meta-item">
-            <h3>Tools &amp; Methods</h3>
-            <p>${escapeHtml(project.tools)}</p>
-          </div>
-          <div class="case-meta-item">
-            <h3>Outcome</h3>
-            ${deliverableHtml}
-          </div>
-        </div>
-      </header>
-
-      <div class="case-hero-media">
+    const heroMediaHtml = project.liveUrl
+      ? `
+        <a
+          href="${escapeHtml(project.liveUrl)}"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="case-hero-media-link"
+          aria-label="Open live ${escapeHtml(project.title)} web app"
+        >
+          <img
+            src="${escapeHtml(project.coverImage)}"
+            alt="${escapeHtml(project.coverAlt)}"
+            style="object-position: ${escapeHtml(project.coverPosition || "center center")}"
+          />
+          <span class="live-app-badge">Open Live App ↗</span>
+        </a>
+      `
+      : `
         <img
           src="${escapeHtml(project.coverImage)}"
           alt="${escapeHtml(project.coverAlt)}"
           style="object-position: ${escapeHtml(project.coverPosition || "center center")}"
           data-lightbox-index="${coverLightboxIdx}"
         />
+      `;
+
+    projectDetailView.innerHTML = `
+      <div class="case-study-topbar">
+        <button type="button" class="back-btn" id="back-to-projects-btn">
+          <span aria-hidden="true">←</span> Back to Projects
+        </button>
+      </div>
+
+      <header class="case-study-header">
+        <h1 class="case-study-title">${escapeHtml(project.title)}</h1>
+        <p class="case-study-subtitle">${escapeHtml(project.subtitle)}</p>
+      </header>
+
+      <div class="case-hero-media">
+        ${heroMediaHtml}
       </div>
 
       <div class="case-study-sections">
         <div class="case-narrative">
           ${project.sections
-            .map(
-              (sec) => `
-              <section class="case-block">
-                <h2>${escapeHtml(sec.heading)}</h2>
-                ${sec.paragraphs.map((p) => `<p>${escapeHtml(p)}</p>`).join("")}
-              </section>
-            `
-            )
+            .map((sec) => {
+              const paragraphsHtml = (sec.paragraphs || [])
+                .map((p) => `<p>${escapeHtml(p)}</p>`)
+                .join("");
+              const subheadingHtml = sec.subheading
+                ? `<h3>${escapeHtml(sec.subheading)}</h3>`
+                : "";
+              const bulletsHtml = sec.bullets
+                ? `<ul>${sec.bullets.map((b) => `<li>${escapeHtml(b)}</li>`).join("")}</ul>`
+                : "";
+              const closingHtml = (sec.closingParagraphs || [])
+                .map((p) => `<p>${escapeHtml(p)}</p>`)
+                .join("");
+              return `
+                <section class="case-block">
+                  <h2>${escapeHtml(sec.heading)}</h2>
+                  ${paragraphsHtml}
+                  ${subheadingHtml}
+                  ${bulletsHtml}
+                  ${closingHtml}
+                </section>
+              `;
+            })
             .join("")}
         </div>
-
-        <aside class="case-highlights-aside" aria-label="Key project highlights">
-          <h2>Key Highlights</h2>
-          <ul class="aside-stat-list">
-            ${project.highlights
-              .map(
-                (item) => `
-                <li>
-                  <strong>${escapeHtml(item.label)}</strong>
-                  <span>${escapeHtml(item.detail)}</span>
-                </li>
-              `
-              )
-              .join("")}
-          </ul>
-        </aside>
       </div>
 
       <section class="gallery-section" aria-labelledby="gallery-heading">
@@ -243,20 +220,6 @@
         <div class="media-gallery">
           ${project.media
             .map((item) => {
-              if (item.type === "video") {
-                return `
-                  <figure class="media-card">
-                    <video controls preload="metadata" playsinline>
-                      <source src="${escapeHtml(item.src)}" type="video/mp4" />
-                      Your browser does not support video playback.
-                    </video>
-                    <figcaption>
-                      <strong>${escapeHtml(item.title)}</strong>
-                      ${escapeHtml(item.caption)}
-                    </figcaption>
-                  </figure>
-                `;
-              }
               const imgIdx = imageMedia.indexOf(item);
               return `
                 <figure class="media-card">
@@ -279,7 +242,7 @@
         </div>
       </section>
 
-      <nav class="case-pager" aria-label="Adjacent case studies">
+      <nav class="case-pager" aria-label="Adjacent projects">
         ${
           prevProject
             ? `<button type="button" class="btn btn-secondary" data-open-project="${escapeHtml(prevProject.id)}">
@@ -505,14 +468,6 @@
     });
   });
 
-  filterChips.forEach((chip) => {
-    chip.addEventListener("click", () => {
-      state.activeFilter = chip.dataset.filter;
-      filterChips.forEach((c) => c.classList.toggle("is-active", c === chip));
-      renderProjectsGrid();
-    });
-  });
-
   document.addEventListener("click", (event) => {
     const gotoTabTrigger = event.target.closest("[data-goto-tab]");
     if (gotoTabTrigger) {
@@ -558,10 +513,6 @@
     if (event.key === "ArrowLeft") openLightbox(state.lightboxIndex - 1);
     if (event.key === "ArrowRight") openLightbox(state.lightboxIndex + 1);
   });
-
-  if (printResumeBtn) {
-    printResumeBtn.addEventListener("click", () => window.print());
-  }
 
   window.addEventListener("hashchange", syncFromHash);
 
